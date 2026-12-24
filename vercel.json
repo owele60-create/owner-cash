@@ -1,0 +1,79 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "{src/**,outputs/**,public/*.html}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__dz_path=/" },
+    { "source": "/index.html", "destination": "/api/index?__dz_path=/index.html" },
+    { "source": "/admin", "destination": "/api/index?__dz_path=/admin" },
+    { "source": "/admin/", "destination": "/api/index?__dz_path=/admin" },
+    { "source": "/admin/login", "destination": "/api/index?__dz_path=/admin/login" },
+    { "source": "/admin/login/", "destination": "/api/index?__dz_path=/admin/login" },
+    { "source": "/payment/return", "destination": "/api/index?__dz_path=/payment/return" },
+    { "source": "/payment/return/", "destination": "/api/index?__dz_path=/payment/return" },
+    { "source": "/uploads/:path*", "destination": "/api/index?__dz_path=/uploads/:path*" },
+    { "source": "/api/:path*", "destination": "/api/index?__dz_path=/api/:path*" },
+    { "source": "/css/:path*", "destination": "https://tnhrknzdqrrvjkptbyry.supabase.co/storage/v1/object/public/media/css/:path*" },
+    { "source": "/js/:path*", "destination": "https://tnhrknzdqrrvjkptbyry.supabase.co/storage/v1/object/public/media/js/:path*" },
+    { "source": "/img/:path*", "destination": "https://tnhrknzdqrrvjkptbyry.supabase.co/storage/v1/object/public/media/img/:path*" },
+    { "source": "/media/:path*", "destination": "https://tnhrknzdqrrvjkptbyry.supabase.co/storage/v1/object/public/media/media/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' https://*.supabase.co; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' https://*.supabase.co; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    }
+  ]
+}
